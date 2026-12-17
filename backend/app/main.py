@@ -1,9 +1,12 @@
 from fastapi import FastAPI
 
+from backend.app.core.config import settings
+
 app = FastAPI(
-    title="CYGNA CONSULT API",
-    description="Official backend API for the CYGNA CONSULT digital ecosystem.",
-    version="1.0.0",
+    title=settings.APP_NAME,
+    description=settings.APP_DESCRIPTION,
+    version=settings.APP_VERSION,
+    debug=settings.DEBUG,
 )
 
 
@@ -12,7 +15,7 @@ async def root():
     return {
         "company": "CYGNA CONSULT",
         "platform": "CYGNA Digital Ecosystem",
-        "version": "1.0.0",
+        "version": settings.APP_VERSION,
         "status": "operational",
         "message": "Welcome to CYGNA CONSULT."
     }
@@ -22,5 +25,5 @@ async def root():
 async def health():
     return {
         "status": "healthy",
-        "service": "CYGNA CONSULT API"
+        "service": settings.APP_NAME
     }
