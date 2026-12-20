@@ -5,8 +5,8 @@ from sqlalchemy import engine_from_config, pool
 
 from backend.app.core.config import settings
 from backend.app.core.database.base import Base
+from backend.app.models import Role, User, UserRole
 
-# Import models here as they are created so Alembic can discover them.
 target_metadata = Base.metadata
 
 config = context.config
