@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     API_V1_PREFIX: str = "/api/v1"
+    DATABASE_URL: str | None = None
+    REDIS_URL: str = "redis://127.0.0.1:6379/0"
 
     model_config = SettingsConfigDict(
         env_file=".env",
